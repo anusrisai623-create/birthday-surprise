@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Reel 🎂</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:black;
+  color:white;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+.reel{height:100vh;position:relative}
+
+/* COUNTDOWN */
+#countdownScreen{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#ff5f6d,#ffc371);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;z-index:5;
+  transition:.6s;
+}
+.timer{font-size:32px;margin-top:10px}
+.tap{margin-top:18px;opacity:.8}
+
+/* CELEBRATION */
+#celebration{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#7f00ff,#e100ff);
+  padding:18px;
+  opacity:0;transform:scale(1.2);
+  transition:1s;
+}
+#celebration.show{opacity:1;transform:scale(1)}
+
+.name{font-size:32px;margin-top:20px;font-weight:bold}
+.msg{text-align:center;margin-top:10px}
+
+/* GALLERY */
+.gallery{
+  margin-top:18px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.gallery img{
+  width:100%;height:120px;
+  border-radius:12px;
+  object-fit:cover;
+}
+
+/* SURPRISE BOX */
+.box{
+  margin-top:18px;
+  padding:14px;
+  background:rgba(255,255,255,.15);
+  border-radius:16px;
+  text-align:center;
+  cursor:pointer;
+}
+
+/* SCRATCH */
+#scratch{
+  background:#999;color:#999;
+  user-select:none;
+}
+#scratch.revealed{
+  background:#fff;color:#000;
+}
+
+/* HEART */
+#heart{font-size:26px}
+
+/* CANDLE */
+#candle{
+  font-size:40px;
+}
+
+/* PHOTO MSG */
+#photoMsg{
+  margin-top:10px;
+  font-size:14px;
+  opacity:.9;
+}
+
+/* RECORD HINT */
+#record{
+  position:fixed;
+  top:12px;right:12px;
+  background:red;
+  padding:6px 10px;
+  border-radius:14px;
+  font-size:12px;
+  animation:pulse 1.2s infinite;
+}
+
+/* CONFETTI */
+#confetti{position:fixed;inset:0;pointer-events:none}
+
+/* ANIM */
+@keyframes pulse{
+  0%,100%{opacity:.6}
+  50%{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div id="record">🎥 REC</div>
+<canvas id="confetti"></canvas>
+
+<div class="reel">
+
+<div id="countdownScreen">
+  <h1>🎂 It's Almost Time...</h1>
+  <div class="timer" id="timer"></div>
+  <div class="tap">Tap to open 🎁</div>
+</div>
+
+<div id="celebration">
+
+  <div class="name">Many more happy returns of the day 💖.Hold your smile & Enjoy your day❤️.Once again Happiest Birthday 🎂🎁🎉</div>
+  <div class="msg">💖💖💖</div>
+
+  <!-- PHOTOS -->
+  <div class="gallery">
+    <img src="c:\Users\user\Downloads\Bubu-loving-Dudu.png" data-msg="📸 This smile is priceless">
+    <img src="c:\Users\user\Downloads\il_fullxfull.6470307155_ncoq.avif" data-msg="💫 Memories forever">
+    <img src="c:\Users\user\Downloads\7150462597d8b020a246eb62d5d4951c.jpg" data-msg="🌸 Pure happiness">
+    <img src="c:\Users\user\Downloads\bubu-dudu-jpg.webp" data-msg="😄 Best moments">
+    <img src="c:\Users\user\Downloads\images.jpeg" data-msg="❤️ Always special">
+    <img src="c:\Users\user\Downloads\images (2).jpeg" data-msg="🎉 Celebration vibes">
+  </div>
+  <div id="">photoMsg</div>
+
+  <!-- SCRATCH -->
+  <div class="box" id="scratch">💌 Scratch me</div>
+
+  <!-- HEART -->
+  <div class="box" id="heart">❤️ Tap Hearts (0/5)</div>
+
+  <!-- CANDLE -->
+  <div class="box" id="candle">🕯️ Tap to blow candle</div>
+
+  <audio id="music" src="c:\Users\user\Downloads\WhatsApp Audio 2026-01-04 at 1.59.06 PM.aac"></audio>
+
+</div>
+</div>
+
+<script>
+/* COUNTDOWN */
+const target = new Date("2026-01-10T00:00:00");
+const timer = document.getElementById("timer");
+const screen = document.getElementById("countdownScreen");
+const celebration = document.getElementById("celebration");
+const music = document.getElementById("music");
+let opened=false;
+
+setInterval(()=>{
+  const d = target - new Date();
+  if(d<=0 && !opened) openReel();
+  timer.innerText = Math.max(0,Math.floor(d/1000))+"s";
+},1000);
+
+document.body.onclick=openReel;
+function openReel(){
+  if(opened) return;
+  opened=true;
+  screen.style.transform="translateY(-100%)";
+  setTimeout(()=>{
+    celebration.classList.add("show");
+    music.play().catch(()=>{});
+    confetti();
+  },600);
+}
+
+/* SCRATCH */
+const scratch=document.getElementById("scratch");
+scratch.onclick=()=>{
+  scratch.classList.add("revealed");
+  scratch.innerText="💖 I Am deeply loved!";
+};
+
+/* HEART TAP */
+let count=0;
+const heart=document.getElementById("heart");
+heart.onclick=()=>{
+  count++;
+  heart.innerText=`❤️ Tap Hearts (${count}/5)`;
+  if(count===5) heart.innerText="🎉 Heart Unlocked! You are amazing!";
+};
+
+/* CANDLE */
+const candle=document.getElementById("candle");
+candle.onclick=()=>{
+  candle.innerText="💨 Wish Made! 🎂";
+};
+
+/* PHOTO MESSAGES */
+document.querySelectorAll(".gallery img").forEach(img=>{
+  img.onclick=()=>photoMsg.innerText=img.dataset.msg;
+});
+
+/* CONFETTI */
+function confetti(){
+  const c=document.getElementById("confetti"),x=c.getContext("2d");
+  c.width=innerWidth;c.height=innerHeight;
+  let p=[...Array(120)].map(()=>({
+    x:Math.random()*c.width,
+    y:Math.random()*c.height,
+    r:Math.random()*6+2,
+    s:Math.random()*3+1,
+    c:`hsl(${Math.random()*360},100%,70%)`
+  }));
+  (function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    p.forEach(e=>{
+      x.beginPath();
+      x.arc(e.x,e.y,e.r,0,Math.PI*2);
+      x.fillStyle=e.c;x.fill();
+      e.y+=e.s;if(e.y>c.height)e.y=-10;
+    });
+    requestAnimationFrame(draw);
+  })();
+}
+</script>
+
+</body>
+</html>
